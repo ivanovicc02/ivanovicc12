@@ -249,7 +249,7 @@
 <div class="modal" id="modal">
   <div class="sheet">
     <h4 id="m-title">¿No abre?</h4>
-    <p>Copia el usuario y búscalo en la app, o ábrelo en el navegador.</p>
+    <p id="m-txt">Copia el usuario y búscalo en la app, o ábrelo en el navegador.</p>
     <div class="user"><code id="m-user"></code><button class="sbtn" id="m-copy">Copiar</button></div>
     <div class="col">
       <a class="sbtn" id="m-web" target="_blank" rel="noopener">Abrir en el navegador</a>
@@ -306,6 +306,7 @@ const ICON = {
   tiktok:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.3 7.3 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>'
 };
 const RED = { instagram:"Instagram", youtube:"YouTube", tiktok:"TikTok" };
+const NUEVOS = { instagram:"seguidores", youtube:"suscriptores", tiktok:"seguidores" };
 const UNIDAD = { instagram:"Seguidores actuales", youtube:"Suscriptores actuales", tiktok:"Seguidores actuales" };
 
 const store = {
@@ -334,9 +335,9 @@ function tarjeta(c){
   let linea;
   if (d.pct === null) linea = c.seguidores > 0
       ? `<div class="faltan">${UNIDAD[c.red].split(" ")[0]} <b>${num(c.seguidores)}</b></div>`
-      : `<div class="faltan">Sigue la cuenta para participar</div>`;
+      : `<div class="faltan">${c.red==="youtube"?"Suscríbete":"Síguelo"} en ${RED[c.red]} para participar</div>`;
   else if (d.faltan === 0) linea = `<div class="faltan meta">✓ Meta alcanzada</div>`;
-  else linea = `<div class="faltan">Faltan <b>${num(d.faltan)}</b></div>`;
+  else linea = `<div class="faltan">Faltan <b>${num(d.faltan)}</b> ${NUEVOS[c.red]}</div>`;
   const barra = d.pct === null ? "" :
     `<div class="bar-row"><div class="bar"><i class="${d.pct>=100?"full":""}" style="width:${d.pct}%"></i></div><span class="pct">${d.pct.toFixed(1)}%</span></div>`;
   const filas = [];
@@ -348,7 +349,7 @@ function tarjeta(c){
       <a class="h" href="${esc(c.url)}" target="_blank" rel="noopener" data-follow="${c.id}">${esc(c.usuario)} · ${RED[c.red]}</a>
       ${filas.length ? `<dl>${filas.map(f=>`<dt>${f[0]}</dt><dd>${f[1]}</dd>`).join("")}</dl>` : `<p>Cifras por actualizar.</p>`}
       <p>Última lectura: ${fecha(CONFIG.actualizado)} · CDMX</p>
-      ${d.faltan ? `<p>Faltan ${num(d.faltan)} seguidores nuevos para alcanzar su meta.</p>` : ""}
+      ${d.faltan ? `<p>Faltan ${num(d.faltan)} ${NUEVOS[c.red]} nuevos para alcanzar su meta.</p>` : ""}
     </div>`;
   return `<article class="card ${c.estelar?"star":""} ${ok?"followed":""}">
     <div class="head">
@@ -358,14 +359,14 @@ function tarjeta(c){
         <div class="tagline">
           ${c.estelar?'<span class="tg star">★ Estelar</span>':""}
           <span class="tg">${esc(c.rol)} · ${RED[c.red]}</span>
-          ${ok?'<span class="tg ok">✓ Seguido</span>':""}
+          ${ok?`<span class="tg ok">✓ ${c.red==="youtube"?"Suscrito":"Seguido"}</span>`:""}
         </div>
         ${linea}
       </div>
     </div>
     ${barra || '<div style="height:14px"></div>'}
     <div class="actions">
-      <a class="btn ${c.red} ${ok?"done":""}" href="${esc(c.url)}" target="_blank" rel="noopener" data-follow="${c.id}">${ICON[c.red]}${ok?"Seguido":RED[c.red]}</a>
+      <a class="btn ${c.red} ${ok?"done":""}" href="${esc(c.url)}" target="_blank" rel="noopener" data-follow="${c.id}">${ICON[c.red]}${ok?(c.red==="youtube"?"Suscrito":"Seguido"):RED[c.red]}</a>
       <button class="lnk" data-help="${c.id}">¿No abre?</button>
       <button class="lnk plain" data-det="${c.id}">${abiertos.has(c.id)?"Ocultar":"Detalles"}</button>
     </div>
@@ -422,6 +423,7 @@ document.addEventListener("click", e => {
     actual = CUENTAS.find(c=>c.id===h.dataset.help);
     document.getElementById("m-title").textContent = `¿No abre ${actual.nombre}?`;
     document.getElementById("m-user").textContent = actual.usuario;
+    document.getElementById("m-txt").textContent = `Copia el usuario y búscalo en ${RED[actual.red]}, o ábrelo en el navegador.`;
     document.getElementById("m-web").href = actual.url;
     document.getElementById("modal").classList.add("on");
   }
