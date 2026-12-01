@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gran Rifa Publilum</title>
+<meta name="description" content="Publilum Agencia rifa una moto. Sigue a todos nuestros talentos y participa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0710; --bg2:#150d1f; --card:#1c1229; --line:#33224a;
+    --txt:#f6f1ff; --muted:#b8a9cf; --gold:#ffc83d; --gold2:#ff8a00;
+    --pink:#ff2e88; --ok:#2fd27a; --yt:#ff0033;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,sans-serif;line-height:1.5;overflow-x:hidden}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+  h1,h2,h3{font-family:Anton,Impact,sans-serif;letter-spacing:.5px;font-weight:400;text-transform:uppercase}
+  .gold{background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:20;background:rgba(11,7,16,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+  .logo{font-family:Anton,sans-serif;font-size:22px;text-decoration:none;letter-spacing:1px}
+  .logo span{color:var(--gold)}
+  nav ul{display:flex;gap:18px;list-style:none;font-size:14px;font-weight:600}
+  nav ul a{text-decoration:none;color:var(--muted)} nav ul a:hover{color:var(--txt)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* BOTONES */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 22px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-size:15px;transition:transform .15s,filter .15s}
+  .btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+  .btn-gold{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#1a0f00}
+  .btn-ghost{background:transparent;border:2px solid var(--line);color:var(--txt)}
+  .btn-yt{background:var(--yt);color:#fff}
+  .btn-ig{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7);color:#fff}
+  .btn-tt{background:#000;color:#fff;border:2px solid #25f4ee}
+  .btn-sm{padding:10px 16px;font-size:14px}
+
+  /* HERO */
+  .hero{position:relative;padding:70px 0 60px;text-align:center;overflow:hidden;
+    background:radial-gradient(ellipse at 50% 0%,#3a1660 0%,transparent 60%),radial-gradient(ellipse at 90% 80%,#5a0f3a 0%,transparent 50%)}
+  .tag{display:inline-block;padding:6px 14px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;font-size:13px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+  .hero h1{font-size:clamp(46px,11vw,110px);line-height:.95;margin:18px 0 10px}
+  .hero p.lead{font-size:clamp(16px,2.6vw,20px);color:var(--muted);max-width:640px;margin:0 auto 26px}
+  .moto{font-size:clamp(90px,22vw,170px);line-height:1;filter:drop-shadow(0 10px 30px rgba(255,200,61,.35));animation:ride 3s ease-in-out infinite}
+  @keyframes ride{0%,100%{transform:translateX(-8px) rotate(-2deg)}50%{transform:translateX(8px) rotate(1deg)}}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  .countdown{display:flex;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
+  .cd{background:var(--card);border:1px solid var(--line);border-radius:14px;min-width:78px;padding:12px 8px}
+  .cd b{display:block;font-family:Anton,sans-serif;font-size:34px;color:var(--gold)}
+  .cd small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  .cd-note{font-size:13px;color:var(--muted)}
+
+  /* SECCIONES */
+  section{padding:70px 0}
+  .sec-title{text-align:center;margin-bottom:36px}
+  .sec-title h2{font-size:clamp(34px,6vw,54px);line-height:1}
+  .sec-title p{color:var(--muted);margin-top:10px}
+
+  /* ESTELAR */
+  .estelar{background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .star-card{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;position:relative;overflow:hidden}
+  .star-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0 0,rgba(255,200,61,.18),transparent 55%);pointer-events:none}
+  .star-badge{color:var(--gold);font-weight:800;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+  .star-card h3{font-size:clamp(40px,7vw,64px);line-height:1;margin:6px 0 10px}
+  .star-card p{color:var(--muted);margin-bottom:18px}
+  .star-btns{display:flex;flex-wrap:wrap;gap:10px}
+  .star-visual{aspect-ratio:16/10;border-radius:18px;background:linear-gradient(135deg,#ff0033,#7a0018);display:flex;flex-direction:column;align-items:center;justify-content:center;text-decoration:none;color:#fff;gap:10px;box-shadow:0 20px 50px rgba(255,0,51,.25)}
+  .play{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center}
+  .play:after{content:"";border-left:26px solid var(--yt);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:6px}
+  .star-visual span{font-weight:800}
+  @media(max-width:760px){.star-card{grid-template-columns:1fr;padding:20px}}
+
+  /* PASOS */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .step .n{font-family:Anton,sans-serif;font-size:44px;color:var(--gold);line-height:1}
+  .step h3{font-size:22px;margin:8px 0 6px}
+  .step p{color:var(--muted);font-size:15px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* PROGRESO */
+  .progress-box{position:sticky;top:68px;z-index:10;background:rgba(28,18,41,.95);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:26px;backdrop-filter:blur(8px)}
+  .progress-top{display:flex;justify-content:space-between;font-weight:800;font-size:14px;margin-bottom:8px;gap:10px}
+  .bar{height:12px;background:#2b1d3d;border-radius:999px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--pink));transition:width .4s}
+
+  /* TALENTOS */
+  .stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 20px;text-align:center}
+  .stat b{font-family:Anton,sans-serif;font-size:30px;color:var(--gold);display:block;line-height:1.1}
+  .stat small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:1px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+  .t{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+  .t:hover{transform:translateY(-4px)}
+  .t.done{border-color:var(--ok)}
+  .t-top{height:150px;display:grid;place-items:center;position:relative}
+  .avatar{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-family:Anton,sans-serif;font-size:38px;background:rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.85);overflow:hidden}
+  .avatar img{width:100%;height:100%;object-fit:cover}
+  .role{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.55);font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:1px}
+  .check{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--ok);display:none;place-items:center;font-weight:800;color:#03210f}
+  .t.done .check{display:grid}
+  .t-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .t-body h3{font-size:24px;line-height:1.05}
+  .handle{color:var(--muted);font-size:14px}
+  .nets{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+  .net{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#140c1e;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 12px}
+  .net .info{font-size:13px;line-height:1.25}
+  .net .info b{display:block;font-size:16px}
+  .net.done{border-color:var(--ok)}
+  .net.done .btn{background:var(--ok);color:#03210f}
+
+  /* FORMULARIO */
+  .form-card{max-width:620px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px}
+  .locked{text-align:center;color:var(--muted)}
+  .locked .lock{font-size:44px}
+  form{display:none;flex-direction:column;gap:14px}
+  form.on{display:flex}
+  label{font-weight:600;font-size:14px;display:flex;flex-direction:column;gap:6px}
+  input{background:#140c1e;border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:13px 14px;font-size:16px;font-family:inherit}
+  input:focus{outline:2px solid var(--gold);border-color:transparent}
+  .chk{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;color:var(--muted)}
+  .chk input{margin-top:4px;width:18px;height:18px}
+  .ticket{display:none;text-align:center}
+  .ticket.on{display:block}
+  .folio{font-family:Anton,sans-serif;font-size:44px;color:var(--gold);letter-spacing:3px;margin:8px 0}
+
+  /* BASES / FOOTER */
+  .bases{background:var(--bg2)}
+  .bases ol{max-width:760px;margin:0 auto;padding-left:22px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer .logo{font-size:28px;display:inline-block;margin-bottom:8px}
+  .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ok);color:#03210f;font-weight:800;padding:12px 20px;border-radius:999px;transition:transform .3s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+  .toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio">PUBLI<span>LUM</span></a>
+    <ul>
+      <li><a href="#estelar">Estelar</a></li>
+      <li><a href="#dinamica">Dinámica</a></li>
+      <li><a href="#talentos">Talentos</a></li>
+      <li><a href="#registro">Registro</a></li>
+    </ul>
+    <a class="btn btn-gold btn-sm" href="#talentos">Participar</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <span class="tag">Publilum Agencia presenta</span>
+    <h1>La gran <span class="gold">rifa</span><br>de la moto</h1>
+    <div class="moto" aria-hidden="true">🏍️</div>
+    <p class="lead">Sigue a <b>todos</b> los talentos de Publilum Agencia en sus redes y entra a la rifa de una moto. ¡Así de fácil!</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#talentos">Quiero participar</a>
+      <a class="btn btn-ghost" href="#dinamica">¿Cómo funciona?</a>
+    </div>
+    <div class="countdown" id="countdown">
+      <div class="cd"><b id="cd-d">00</b><small>Días</small></div>
+      <div class="cd"><b id="cd-h">00</b><small>Horas</small></div>
+      <div class="cd"><b id="cd-m">00</b><small>Min</small></div>
+      <div class="cd"><b id="cd-s">00</b><small>Seg</small></div>
+    </div>
+    <div class="cd-note" id="cd-note"></div>
+  </div>
+</header>
+
+<section class="estelar" id="estelar">
+  <div class="wrap">
+    <div class="star-card">
+      <div>
+        <div class="star-badge">★ Talento estelar</div>
+        <h3 class="gold">Banda La Treviñosa</h3>
+        <p>Suscríbete a su canal de YouTube y síguela en Instagram. Es el primer paso para entrar a la rifa de la moto.</p>
+        <div class="star-btns">
+          <a class="btn btn-yt" data-follow="trevinosa-yt" href="https://youtube.com/@latrevinosaoficial" target="_blank" rel="noopener">▶ Suscribirme en YouTube</a>
+          <a class="btn btn-ig" data-follow="trevinosa-ig" href="https://www.instagram.com/latrevinosaoficial" target="_blank" rel="noopener">Seguir en Instagram</a>
+        </div>
+      </div>
+      <a class="star-visual" data-follow="trevinosa-yt" href="https://youtube.com/@latrevinosaoficial" target="_blank" rel="noopener">
+        <div class="play"></div>
+        <span>@latrevinosaoficial</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="dinamica">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>La <span class="gold">dinámica</span></h2>
+      <p>Tres pasos y ya estás participando</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Sigue a todos</h3><p>Toca el botón de cada red de cada talento y síguelos. Empieza por el canal de YouTube de La Treviñosa.</p></div>
+      <div class="step"><div class="n">02</div><h3>Completa tu barra</h3><p>Cada talento que sigas se marca en verde. Necesitas seguir al 100% para desbloquear tu registro.</p></div>
+      <div class="step"><div class="n">03</div><h3>Regístrate</h3><p>Deja tus datos y tu usuario. Recibirás un folio de participación. Verificamos que sigas a todos antes del sorteo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="talentos" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Nuestros <span class="gold">talentos</span></h2>
+      <p>Sigue a cada uno para participar en la rifa</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="progress-box">
+      <div class="progress-top"><span>Tu avance</span><span id="prog-txt">0 de 0</span></div>
+      <div class="bar"><i id="prog-bar"></i></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="registro">
+  <div class="wrap">
+    <div class="sec-title">
+      <h2>Tu <span class="gold">registro</span></h2>
+      <p>Se desbloquea cuando sigues a todos los talentos</p>
+    </div>
+    <div class="form-card">
+      <div class="locked" id="locked">
+        <div class="lock">🔒</div>
+        <p id="locked-txt">Te faltan talentos por seguir.</p>
+        <a class="btn btn-gold btn-sm" href="#talentos" style="margin-top:14px">Ir a los talentos</a>
+      </div>
+      <form id="form" autocomplete="on">
+        <label>Nombre completo<input name="nombre" required placeholder="Tu nombre"></label>
+        <label>Tu usuario de Instagram<input name="instagram" required placeholder="@tuusuario"></label>
+        <label>WhatsApp<input name="whatsapp" type="tel" required placeholder="10 dígitos"></label>
+        <label>Ciudad<input name="ciudad" required placeholder="Tu ciudad"></label>
+        <label class="chk"><input type="checkbox" required> Confirmo que sigo a todos los talentos de Publilum Agencia y acepto las bases de la rifa.</label>
+        <button class="btn btn-gold" type="submit">Obtener mi folio</button>
+      </form>
+      <div class="ticket" id="ticket">
+        <div style="font-size:44px">🎟️</div>
+        <p>¡Ya estás participando! Tu folio es:</p>
+        <div class="folio" id="folio"></div>
+        <p style="color:var(--muted);font-size:14px">Toma captura de pantalla. Lo necesitarás si resultas ganador.</p>
+        <a class="btn btn-gold btn-sm" id="wa-btn" target="_blank" rel="noopener" style="margin-top:14px;display:none">Enviar mi registro por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bases" id="bases">
+  <div class="wrap">
+    <div class="sec-title"><h2>Bases de la <span class="gold">rifa</span></h2></div>
+    <ol>
+      <li>Para participar debes seguir a todos los talentos listados en esta página, incluido el canal de YouTube y el Instagram de Banda La Treviñosa.</li>
+      <li>Un registro por persona. Los registros duplicados se eliminan.</li>
+      <li>Antes del sorteo se verifica que el ganador siga a todas las cuentas. Si no las sigue, se elige a otro participante.</li>
+      <li>El sorteo se transmite en vivo y el ganador se anuncia en el Instagram de @publilumagencia.</li>
+      <li>Publilum Agencia nunca te pedirá pagos ni contraseñas para entregar el premio.</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="https://www.instagram.com/publilumagencia" target="_blank" rel="noopener">PUBLI<span>LUM</span></a>
+    <p>Agencia de talentos · Síguenos en <a href="https://www.instagram.com/publilumagencia" target="_blank" rel="noopener">@publilumagencia</a></p>
+    <p style="margin-top:6px">© <span id="year"></span> Publilum Agencia</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================
+   CONFIGURACIÓN — edita aquí
+   ===================================================== */
+const CONFIG = {
+  // Fecha y hora del sorteo (formato AAAA-MM-DDTHH:MM, hora local)
+  fechaSorteo: "2026-12-31T20:00",
+  // Número de WhatsApp de la agencia con lada de país, sin + ni espacios (ej. 5218112345678).
+  // Si lo dejas vacío, no aparece el botón de enviar registro.
+  whatsapp: ""
+};
+
+/* Talentos. "seguidores" es un número (ej. 125000). Si lo dejas en 0 no se muestra.
+   "foto" es opcional: pon la ruta de una imagen (ej. "fotos/emilio.jpg").
+   Para agregar un cantante nuevo, copia un bloque { ... } y cámbialo. */
+const TALENTOS = [
+  { nombre:"Banda La Treviñosa", rol:"Banda", color:"#ff0033", foto:"",
+    redes:[
+      { id:"trevinosa-yt", red:"youtube",   usuario:"@latrevinosaoficial", url:"https://youtube.com/@latrevinosaoficial", seguidores:0 },
+      { id:"trevinosa-ig", red:"instagram", usuario:"@latrevinosaoficial", url:"https://www.instagram.com/latrevinosaoficial", seguidores:0 }
+    ]},
+  { nombre:"Emilio Solís", rol:"Cantante", color:"#7b2ff7", foto:"",
+    redes:[{ id:"emilio-ig", red:"instagram", usuario:"@emiliosolisoficial", url:"https://www.instagram.com/emiliosolisoficial", seguidores:0 }]},
+  { nombre:"Luis Amílcar Chapa", rol:"Talento", color:"#0aa1dd", foto:"",
+    redes:[{ id:"luis-ig", red:"instagram", usuario:"@luis_amilcarchapa", url:"https://www.instagram.com/luis_amilcarchapa", seguidores:0 }]},
+  { nombre:"Pepe Lara", rol:"Comediante", color:"#ff8a00", foto:"",
+    redes:[{ id:"pepe-ig", red:"instagram", usuario:"@comediantepepelara", url:"https://www.instagram.com/comediantepepelara", seguidores:0 }]},
+  { nombre:"Antonio Cine de Oro", rol:"Creador", color:"#c9a227", foto:"",
+    redes:[{ id:"antonio-tt", red:"tiktok", usuario:"@antonio.cinedeoro", url:"https://www.tiktok.com/@antonio.cinedeoro", seguidores:0 }]},
+  { nombre:"Publilum Agencia", rol:"Organizador", color:"#ff2e88", foto:"",
+    redes:[{ id:"publilum-ig", red:"instagram", usuario:"@publilumagencia", url:"https://www.instagram.com/publilumagencia", seguidores:0 }]}
+];
+
+/* ===================================================== */
+const RED = {
+  youtube:  { txt:"Suscribirme", cls:"btn-yt", nom:"YouTube",   unidad:"suscriptores" },
+  instagram:{ txt:"Seguir",      cls:"btn-ig", nom:"Instagram", unidad:"seguidores" },
+  tiktok:   { txt:"Seguir",      cls:"btn-tt", nom:"TikTok",    unidad:"seguidores" }
+};
+const KEY = "publilum-rifa-seguidos";
+const store = {
+  get(k){ try { return localStorage.getItem(k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem(k,v); } catch(e){} }
+};
+let seguidos = new Set();
+try { seguidos = new Set(JSON.parse(store.get(KEY) || "[]")); } catch(e){}
+
+const todasRedes = TALENTOS.flatMap(t => t.redes);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(n>=1e7?0:1).replace(".0","")+"M"
+              : n >= 1e3 ? (n/1e3).toFixed(n>=1e4?0:1).replace(".0","")+"K" : String(n);
+const iniciales = n => n.split(" ").filter(w=>w.length>2||/^[A-Z]/.test(w)).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+function render(){
+  const grid = document.getElementById("grid");
+  grid.innerHTML = TALENTOS.map(t => {
+    const avatar = t.foto ? `<img src="${t.foto}" alt="${t.nombre}">` : iniciales(t.nombre);
+    const redes = t.redes.map(r => {
+      const R = RED[r.red];
+      const seg = r.seguidores > 0 ? `<b>${fmt(r.seguidores)}</b>${R.unidad} · ` : "";
+      return `<div class="net" data-net="${r.id}">
+        <div class="info">${seg}${R.nom}<br><span class="handle">${r.usuario}</span></div>
+        <a class="btn btn-sm ${R.cls}" data-follow="${r.id}" href="${r.url}" target="_blank" rel="noopener">${R.txt}</a>
+      </div>`;
+    }).join("");
+    const ids = t.redes.map(r=>r.id).join(",");
+    return `<article class="t" data-ids="${ids}">
+      <div class="t-top" style="background:linear-gradient(135deg,${t.color},#1c1229)">
+        <span class="role">${t.rol}</span><span class="check">✓</span>
+        <div class="avatar">${avatar}</div>
+      </div>
+      <div class="t-body"><h3>${t.nombre}</h3><div class="nets">${redes}</div></div>
+    </article>`;
+  }).join("");
+
+  const total = todasRedes.reduce((s,r)=>s+(r.seguidores||0),0);
+  document.getElementById("stats").innerHTML =
+    `<div class="stat"><b>${TALENTOS.length}</b><small>Talentos</small></div>
+     <div class="stat"><b>${todasRedes.length}</b><small>Cuentas a seguir</small></div>` +
+    (total > 0 ? `<div class="stat"><b>${fmt(total)}</b><small>Seguidores en total</small></div>` : "") +
+    `<div class="stat"><b>1</b><small>Moto</small></div>`;
+  actualizar();
+}
+
+function actualizar(){
+  const n = todasRedes.filter(r => seguidos.has(r.id)).length, N = todasRedes.length;
+  document.getElementById("prog-txt").textContent = `${n} de ${N} seguidos`;
+  document.getElementById("prog-bar").style.width = (n/N*100)+"%";
+  document.querySelectorAll("[data-net]").forEach(el => {
+    const ok = seguidos.has(el.dataset.net);
+    el.classList.toggle("done", ok);
+    const b = el.querySelector(".btn");
+    b.textContent = ok ? "✓ Listo" : RED[todasRedes.find(r=>r.id===el.dataset.net).red].txt;
+  });
+  document.querySelectorAll(".t").forEach(el => {
+    el.classList.toggle("done", el.dataset.ids.split(",").every(id => seguidos.has(id)));
+  });
+  const completo = n === N;
+  const yaFolio = store.get("publilum-rifa-folio");
+  document.getElementById("locked").style.display = completo || yaFolio ? "none" : "block";
+  document.getElementById("locked-txt").textContent = `Te faltan ${N-n} cuenta${N-n===1?"":"s"} por seguir.`;
+  document.getElementById("form").classList.toggle("on", completo && !yaFolio);
+  if (yaFolio) mostrarFolio(yaFolio, store.get("publilum-rifa-msg"));
+}
+
+let toastT;
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove("on"), 2600);
+}
+
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-follow]");
+  if (!a) return;
+  const id = a.dataset.follow;
+  if (seguidos.has(id)) return;
+  seguidos.add(id);
+  store.set(KEY, JSON.stringify([...seguidos]));
+  setTimeout(() => {
+    actualizar();
+    const faltan = todasRedes.filter(r => !seguidos.has(r.id)).length;
+    toast(faltan ? `¡Bien! Te faltan ${faltan}` : "¡Completaste todo! Ya puedes registrarte 🎉");
+  }, 400);
+});
+
+function mostrarFolio(folio, msg){
+  document.getElementById("form").classList.remove("on");
+  document.getElementById("locked").style.display = "none";
+  document.getElementById("ticket").classList.add("on");
+  document.getElementById("folio").textContent = folio;
+  const wa = document.getElementById("wa-btn");
+  if (CONFIG.whatsapp && msg){
+    wa.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+    wa.style.display = "inline-flex";
+  }
+}
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(e.target));
+  const folio = "PL-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2,5).toUpperCase();
+  const msg = `Registro Rifa Moto Publilum\nFolio: ${folio}\nNombre: ${d.nombre}\nInstagram: ${d.instagram}\nWhatsApp: ${d.whatsapp}\nCiudad: ${d.ciudad}`;
+  store.set("publilum-rifa-folio", folio);
+  store.set("publilum-rifa-msg", msg);
+  mostrarFolio(folio, msg);
+});
+
+function cuenta(){
+  const fin = new Date(CONFIG.fechaSorteo).getTime();
+  const diff = Math.max(0, fin - Date.now());
+  const p = v => String(v).padStart(2,"0");
+  document.getElementById("cd-d").textContent = p(Math.floor(diff/864e5));
+  document.getElementById("cd-h").textContent = p(Math.floor(diff/36e5)%24);
+  document.getElementById("cd-m").textContent = p(Math.floor(diff/6e4)%60);
+  document.getElementById("cd-s").textContent = p(Math.floor(diff/1e3)%60);
+  document.getElementById("cd-note").textContent = diff > 0
+    ? "Sorteo: " + new Date(fin).toLocaleString("es-MX",{dateStyle:"long",timeStyle:"short"})
+    : "¡El sorteo ya se realizó! Revisa @publilumagencia";
+}
+document.getElementById("year").textContent = new Date().getFullYear();
+render(); cuenta(); setInterval(cuenta, 1000);
+</script>
+</body>
+</html>
